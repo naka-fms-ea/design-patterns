@@ -1,0 +1,89 @@
+@startuml Bank
+skinparam groupInheritance 2
+
+
+package database {
+
+class Customer {
+-customerID: Integer
+-firstName: String
+-lastName: String
+-password: String
+-email: String
+-address: String
+-phone: String
++createAccount()
++getListAccount()
++getAccountHistory()
+}
+
+class DatabaseConnexion {
++main()
+}
+
+class Singleton {
+{static} -instance: Singleton
+-Singleton()
+{static} +getInstance(): Singleton
+}
+
+}
+
+
+class Transaction {
+-transactionID: Integer
+-date: Date
+-amount: Double
+-type: String
++getTransactionID()
++getDate()
++getAmount()
++getType()
+}
+
+
+package account {
+
+class Account {
+-accountID: Integer
+-balance: Double
+-type: String
++getType()
++withdraw()
++deposit()
++getBalance()
++updateBalance()
+}
+
+
+class SavingsAccount {
+-interestRate: Double
+-minBalance: Double
+-date: Date
++calculateInterest()
+}
+
+class CurrentAccount {
+-date: Date
+}
+
+}
+
+
+class TemplatePattern {
++main()
+}
+
+
+Account <|-- CurrentAccount
+Account <|-- SavingsAccount
+DatabaseConnexion --> Singleton
+Singleton --> Singleton
+account <-- TemplatePattern
+
+
+Customer "1" o-- "1..2" Account : have >
+
+Account "1" o-- "1..*" Transaction : records >
+
+@enduml
